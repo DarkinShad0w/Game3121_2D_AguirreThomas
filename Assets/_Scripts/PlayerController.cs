@@ -33,6 +33,7 @@ public class PlayerController : MonoBehaviour
     private const string HighScoreKey = "HighScore";
 
     public GameObject explotionPrefab;
+    public Animator engineAnimation;
 
 
     private void Awake()
@@ -101,6 +102,14 @@ public class PlayerController : MonoBehaviour
         emission.enabled = on;
     }
 
+    private void SetEngineAnimation(bool on)
+    {
+        if(engineAnimation == null)
+            return;
+
+        engineAnimation.SetBool("isMoving", on);
+    }
+
 
     void Update()
     {
@@ -131,11 +140,13 @@ public class PlayerController : MonoBehaviour
         {
             boosterFlame.SetActive(true);
             SetMoveParticles(true);
+            SetEngineAnimation(true);
         }
         else if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             boosterFlame.SetActive(false);
             SetMoveParticles(false);
+            SetEngineAnimation(false);
         }
     }
 
@@ -186,6 +197,7 @@ public class PlayerController : MonoBehaviour
 
         boosterFlame.SetActive(false);
         SetMoveParticles(false);
+        SetEngineAnimation(false);
 
         foreach (var r in GetComponentsInChildren<Renderer>())
         {
